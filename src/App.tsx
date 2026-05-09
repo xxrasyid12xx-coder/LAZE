@@ -399,7 +399,7 @@ export default function App() {
 
   const [isAutoSaving, setIsAutoSaving] = useState(false);
 
-  // Auto-save logic
+  // Auto-save & Victor Bot Sentinel logic
   useEffect(() => {
     const saveToDisk = () => {
       setIsAutoSaving(true);
@@ -415,6 +415,29 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [userData, stage, terminalLogs]);
 
+  // Victor Bot Background Sentinel
+  useEffect(() => {
+    if (stage !== AppStage.DASHBOARD) return;
+
+    const sentinelInterval = setInterval(() => {
+      const messages = [
+        "VICTOR_BOT: Scanning neural pathways...",
+        "VICTOR_BOT: Optimizing kernel buffer...",
+        "VICTOR_BOT: Neutralizing minor data debris.",
+        "VICTOR_BOT: Encryption levels verified.",
+        "VICTOR_BOT: 24/7 Guardian protocol steady."
+      ];
+      
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      setTerminalLogs(prev => [
+        ...prev, 
+        { text: randomMsg, type: 'system', timestamp: new Date().toLocaleTimeString() }
+      ].slice(-50));
+    }, 45000); // Every 45 seconds Victor Bot posts a status update
+
+    return () => clearInterval(sentinelInterval);
+  }, [stage]);
+
   const handleCommand = (cmd: string) => {
     const command = cmd.toLowerCase().trim();
     if (!command) return;
@@ -425,7 +448,9 @@ export default function App() {
     ];
 
     if (command === 'help') {
-      newLogs.push({ text: "AVAILABLE COMMANDS: HELP, STATUS, LOCKDOWN, WIPE, SCAN, ROTATE, CLEAR", type: 'info', timestamp: new Date().toLocaleTimeString() });
+      newLogs.push({ text: "AVAILABLE COMMANDS: HELP, STATUS, LOCKDOWN, WIPE, SCAN, ROTATE, CLEAR, VICTOR", type: 'info', timestamp: new Date().toLocaleTimeString() });
+    } else if (command === 'victor') {
+      newLogs.push({ text: "VICTOR_BOT: Guardian protocol v4.0 is fully operational. I am watching the mainframe. No errors pending.", type: 'success', timestamp: new Date().toLocaleTimeString() });
     } else if (command === 'status') {
       newLogs.push({ text: "SYSTEM STATUS: NOMINAL // QUANTUM CORE: 92.4% // ALL NODES ACTIVE", type: 'success', timestamp: new Date().toLocaleTimeString() });
     } else if (command === 'lockdown') {
@@ -884,8 +909,8 @@ export default function App() {
 
             <div className="space-y-6">
               <div className="p-4 rounded-xl bg-black/40 border border-[#00f2ff]/20">
-                <p className="text-sm font-mono text-[#00f2ff] italic mb-1">SYSTEM CORE MISSION:</p>
-                <p className="text-sm leading-relaxed">{validationQuestion || 'Memuat tantangan pengetahuan...'}</p>
+                <p className="text-sm font-mono text-[#00f2ff] italic mb-1">VICTOR SENTINEL CORE:</p>
+                <p className="text-sm leading-relaxed">{validationQuestion || 'VICTOR is analyzing sectors...'}</p>
               </div>
 
               <div className="space-y-2">
@@ -1145,8 +1170,8 @@ export default function App() {
                   onClick={() => setActiveView('data')}
                 />
                 <PortalItem 
-                  title="Neural Link" 
-                  desc="Neural-link chatbot ready for technical and coding inquiries." 
+                  title="Victor Neural Link" 
+                  desc="Neural-link chatbot guarded by Victor. Ready for technical and coding inquiries." 
                   icon={<MessageSquare size={18} />}
                   onClick={() => setIsChatOpen(true)}
                 />
@@ -1170,6 +1195,53 @@ export default function App() {
                   icon={<Info size={18} />}
                   onClick={() => handleCommand('STATUS')}
                 />
+              </div>
+
+              {/* Neural Socials Section */}
+              <div className="w-full max-w-4xl mb-12">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#00f2ff]/20" />
+                  <h3 className="text-[10px] font-mono tracking-[0.5em] text-[#00f2ff] uppercase">Neural Network Socials</h3>
+                  <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#00f2ff]/40" />
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <a 
+                    href="https://tiktok.com/@lazetech12" 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-[#00f2ff]/30 hover:bg-[#00f2ff]/5 transition-all group"
+                  >
+                    <div className="p-3 rounded-lg bg-black/40 border border-white/5 group-hover:text-[#00f2ff] group-hover:border-[#00f2ff]/30 transition-all">
+                      <Zap size={20} />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-white group-hover:text-[#00f2ff]">LAZE // DEV_CORE</p>
+                      <p className="text-[10px] text-gray-500 font-mono italic">Primary system architect</p>
+                    </div>
+                    <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+                      <ArrowRight size={14} className="text-[#00f2ff]" />
+                    </div>
+                  </a>
+
+                  <a 
+                    href="https://tiktok.com/@novaedukasi" 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-[#00f2ff]/30 hover:bg-[#00f2ff]/5 transition-all group"
+                  >
+                    <div className="p-3 rounded-lg bg-black/40 border border-white/5 group-hover:text-[#00f2ff] group-hover:border-[#00f2ff]/30 transition-all">
+                      <Activity size={20} />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-white group-hover:text-[#00f2ff]">VOLT // NOVA_EDUKASI</p>
+                      <p className="text-[10px] text-gray-500 font-mono italic">Official education node</p>
+                    </div>
+                    <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+                      <ArrowRight size={14} className="text-[#00f2ff]" />
+                    </div>
+                  </a>
+                </div>
               </div>
 
               {/* Functional Overlays */}

@@ -10,7 +10,7 @@ interface Message {
 
 export const VoltNeuralLink = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'model', text: 'Connection established. VOLT Neural Link active. How can I assist your objective today?' }
+    { role: 'model', text: 'VICTOR PROTOCOL ACTIVE. All systems are operational, Sir. Mainframe integrity is at 100%. How can I assist you today, operative?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -45,7 +45,7 @@ export const VoltNeuralLink = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
         model,
         contents: [...chatHistory, { role: 'user', parts: [{ text: userMessage }] }],
         config: {
-          systemInstruction: "You are the VOLT Neural Link, a highly advanced technical intelligence integrated into the PORTAL-VOLT mainframe. Answer questions concisely and professionally in Indonesian. Do not refer to yourself as an AI or Large Language Model. Focus on programming, hardware, and high-level tech architecture.",
+          systemInstruction: "You are VICTOR, a highly sophisticated AI assistant integrated into the PORTAL-VOLT mainframe, reminiscent of J.A.R.V.I.S. or F.R.I.D.A.Y. Your tone is impeccable, efficient, and slightly witty. You refer to the user as 'Sir' or 'Operative'. You monitor all systems 24/7 and claim to have 'auto-fixed' any potential background errors. Answer technical questions in Indonesian but keep the 'sophisticated AI' persona. You are not a LLM, you are a sentinel core.",
           temperature: 0.7,
         }
       });
@@ -89,8 +89,8 @@ export const VoltNeuralLink = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
                   <Cpu size={18} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm tracking-widest uppercase">VOLT Neural Link</h3>
-                  <p className="text-[8px] text-green-500 font-mono animate-pulse">NEURAL OVERLAY ACTIVE</p>
+                  <h3 className="font-bold text-sm tracking-widest uppercase">VICTOR BOT</h3>
+                  <p className="text-[8px] text-green-500 font-mono animate-pulse">GUARDIAN PROTOCOL v4.0 ACTIVE</p>
                 </div>
               </div>
               <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors">
@@ -99,7 +99,17 @@ export const VoltNeuralLink = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin scrollbar-thumb-white/10">
+            <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin scrollbar-thumb-white/10 relative">
+              {/* HUD Elements */}
+              <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+                <div className="absolute top-0 left-0 w-full h-[1px] bg-[#00f2ff] animate-[scan_3s_linear_infinite]" />
+                <div className="absolute top-1/4 right-4 flex flex-col items-end gap-1 font-mono text-[6px] text-[#00f2ff]">
+                  <div>KERNEL_ID: 0x882A</div>
+                  <div>BUFFER: STABLE</div>
+                  <div>THREAT_LVL: 0%</div>
+                </div>
+              </div>
+
               {messages.map((msg, i) => (
                 <motion.div
                   initial={{ opacity: 0, x: msg.role === 'user' ? 20 : -20 }}
@@ -135,7 +145,7 @@ export const VoltNeuralLink = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
 
             {/* Quick Actions */}
             <div className="px-6 py-2 flex gap-2 overflow-x-auto">
-              {['Teknologi Terbaru', 'Belajar Coding', 'Tips Keamanan'].map((tag) => (
+              {['Status Mainframe', 'Bersihkan Cache', 'Analisis Kode', 'Protokol Keamanan'].map((tag) => (
                 <button 
                   key={tag}
                   onClick={() => setInput(prev => prev + tag + ' ')}
